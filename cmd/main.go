@@ -1,35 +1,41 @@
 package easydep
 
 import (
-	"fmt"
+	"easydep/logger"
 	"os"
-
-	"github.com/spf13/cobra"
 )
 
-var rootCmd = &cobra.Command{
-	Use:   "easydep",
-	Short: "A CLI tool for Docker and Kubernetes",
-	Long:  "This CLI helps in building Docker images and deploying them to Kubernetes with ease.",
-}
-
-var buildCmd = &cobra.Command{
-	Use:   "build",
-	Short: "Build a Docker image",
-	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println("Building Docker and k8s from configuration file...")
-		// You would call your Docker build function here
-	},
-}
-
-func init() {
-	rootCmd.AddCommand(buildCmd)
-}
-
-// export the cmd function
 func Cmd() {
+	/*
+	 * Start the easydep CLI
+	 */
+	rootCmd.AddCommand(buildCmd, healthCheck, cmdHelp)
+
 	if err := rootCmd.Execute(); err != nil {
-		fmt.Println(err)
+		logger.Fatal("An error occured", err)
 		os.Exit(1)
 	}
 }
+
+// Sample impl of easydep/pkg/kube
+// func kubeConfigSample() {
+//     kubeconfig := "/home/user/.kube/config"
+//     namespace := "default"
+//     yamlData := []byte(`
+//     apiVersion: v1
+//     kind: Pod
+//     metadata:
+//       name: sample-pod
+//     spec:
+//       containers:
+//       - name: sample-container
+//         image: nginx:latest
+//     `)
+
+//     err := DeployKubeConfig(kubeconfig, namespace, yamlData)
+//     if err != nil {
+//         fmt.Printf("Deployment failed: %v\n", err)
+//     } else {
+//         fmt.Println("Deployment succeeded!")
+//     }
+// }
