@@ -2,25 +2,25 @@ package easydep
 
 import (
 	"fmt"
+	"os"
 
 	"github.com/spf13/cobra"
 )
 
+// var rootCmd = &cobra.Command{
+/*
+ * Root command
+ */
 var rootCmd = &cobra.Command{
-	/*
-	 * Root command
-	 */
-
 	Use:   "easydep",
 	Short: "A CLI tool for Docker and Kubernetes",
 	Long:  "This CLI helps in building Docker images and deploying them to Kubernetes with ease.",
-	// PreRunE: func(cmd *cobra.Command, args []string) error {
-	// 	if len(args) == 0 {
-	// 		cmd_help()
-	// 		os.Exit(0)
-	// 	}
-	// 	return nil
-	// },
+	Run: func(cmd *cobra.Command, args []string) {
+		if len(args) == 0 {
+			cmd_help()
+			os.Exit(0)
+		}
+	},
 }
 
 var buildCmd = &cobra.Command{
@@ -34,9 +34,9 @@ var buildCmd = &cobra.Command{
 		fmt.Println("Building Docker and k8s from configuration file...")
 		// You would call your Docker build function here
 	},
-	ValidArgsFunction: func(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
-		help_build_command()
-	},
+	// ValidArgsFunction: func(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
+	// 	help_build_command()
+	// },
 }
 
 var healthCheck = &cobra.Command{
